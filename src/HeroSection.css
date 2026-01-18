@@ -1,0 +1,222 @@
+:root {
+  --primary-bg: #2d2a8e; /* Deep purple */
+  --secondary-bg: #e5e5e5; /* Light gray */
+  --text-white: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.8);
+}
+
+.hero-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to right, var(--primary-bg) 65%, var(--secondary-bg) 35%);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Navbar Styling */
+.hero-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 5%;
+  color: var(--text-white);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  border-bottom: 3px solid white;
+}
+
+.nav-links a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: var(--text-white);
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.login-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 30px;
+  color: #333; /* Contrast against the gray bg */
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* Layout Content */
+.hero-content {
+  display: flex;
+  flex: 1;
+  padding: 0 5% 5% 5%;
+  align-items: center;
+}
+
+.hero-left {
+  flex: 1.2;
+  color: var(--text-white);
+}
+
+.hero-title {
+  font-size: 4rem;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  max-width: 500px;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  color: var(--text-muted);
+}
+
+.cta-button {
+  background-color: #f0f0f5;
+  color: #2d2a8e;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Image Stacking & Floating Effects */
+.hero-right {
+  flex: 1;
+  position: relative;
+  height: 100%;
+}
+
+.image-stack {
+  position: relative;
+  width: 100%;
+  height: 400px;
+}
+
+.card {
+  position: absolute;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.main-image {
+  width: 280px;
+  left: -100px;
+  top: -50px;
+  z-index: 3;
+}
+
+.main-image img { width: 100%; display: block; }
+
+.recent-calls {
+  width: 320px;
+  right: 0;
+  top: 50px;
+  z-index: 2;
+  background: white;
+}
+
+.statistics {
+  width: 260px;
+  right: 40px;
+  bottom: -100px;
+  z-index: 4;
+  background: white;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hero-container {
+    /* Switch to a vertical split background */
+    background: linear-gradient(to bottom, var(--primary-bg) 70%, var(--secondary-bg) 30%);
+    height: auto;
+    padding-bottom: 50px;
+  }
+
+  .hero-nav {
+    padding: 1.5rem 5%;
+  }
+
+  /* Hide most nav links on mobile to save space */
+  .nav-links {
+    display: none; 
+  }
+
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 40px;
+  }
+
+  .hero-left {
+    margin-bottom: 60px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem; /* Scale down text */
+  }
+
+  .hero-subtitle {
+    margin: 0 auto 2rem auto;
+    font-size: 1rem;
+  }
+
+  /* Adjust the image stack for small screens */
+  .hero-right {
+    width: 100%;
+    height: 350px; /* Set a fixed height for the container */
+    display: flex;
+    justify-content: center;
+  }
+
+  .image-stack {
+    transform: scale(0.85); /* Slightly shrink everything to fit phone screens */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .main-image {
+    left: 10%;
+    top: 0;
+    width: 180px;
+    z-index: 5;
+  }
+
+  .recent-calls {
+    right: 5%;
+    top: 40px;
+    width: 220px;
+  }
+
+  .statistics {
+    right: 15%;
+    bottom: 20px;
+    width: 200px;
+  }
+}
+
+/* Extra small screens (Phones) */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .image-stack {
+    transform: scale(0.7);
+  }
+}
